@@ -3,10 +3,15 @@
 // Kurzschreibweise: $("km") holt das Element mit der id "km" aus index.html.
 const $ = (id) => document.getElementById(id);
 
-// Eingabe in eine Zahl verwandeln. Komma und Punkt sind beide erlaubt, leer ergibt null.
-function eingabe(id) {
-  const text = $(id).value.trim().replace(",", ".");
-  return text === "" ? null : Number(text);
+// Datum schreiben: "Heute", "Gestern" oder "Mo., 28. Dez."
+function tagSchreiben(text, mitJahr = true) {
+  const heute = new Date(), gestern = new Date();
+  gestern.setDate(gestern.getDate() - 1);
+  if (text === alsText(heute)) return "Heute";
+  if (text === alsText(gestern)) return "Gestern";
+  const [jahr, monat, tag] = text.split("-").map(Number);
+  const jahrZeigen = mitJahr && jahr !== heute.getFullYear();
+  return new Date(jahr, monat - 1, tag).toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short", ...(jahrZeigen && { year: "numeric" }) });
 }
 
 // Baut ein Element, zum Beispiel <b>42 km</b>

@@ -12,4 +12,3 @@ function merken(name, wert) {
 }
 
 let fahrten = lesen("fahrten", []);  // alle Fahrten als Liste
-let bearbeitet = null;               // die Fahrt, die gerade geändert wird

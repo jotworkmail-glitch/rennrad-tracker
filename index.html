@@ -17,67 +17,86 @@
 <!-- body: alles, was man sieht -->
 <body>
 
-  <!-- Ganz oben: das Foto vom eigenen Rad. Ohne Foto sieht man die Zeichnung. -->
-  <header>
-    <svg id="zeichnung" viewBox="0 0 400 230" aria-hidden="true">
-      <circle cx="98" cy="150" r="62"/><circle cx="302" cy="150" r="62"/>
-      <path d="M98 150 L186 154 L270 72 L158 78 Z M158 78 L186 154 M150 54 L158 78"/>
-      <path d="M264 54 L270 72 Q276 122 302 150"/>
-      <path d="M132 52 Q150 46 172 53 M264 54 L292 50 Q312 54 306 70 Q300 82 286 78"/>
-      <circle cx="186" cy="154" r="13"/><path d="M186 154 L198 184 M190 185 L208 183 M186 154 L175 126"/>
-    </svg>
-    <img id="foto" alt="Mein Rennrad" hidden>
-    <div class="kopfzeile">
-      <h1>Rennrad-Tracker</h1>
+  <!-- SEITE 1: Übersicht. Die Zahlen setzt js/anzeige.js ein. -->
+  <main id="uebersicht">
+    <h1>Übersicht</h1>
+
+    <!-- Box mit dem Rad. Ohne Foto sieht man die Zeichnung. -->
+    <section class="box rad">
+      <svg id="zeichnung" viewBox="0 0 400 230" aria-hidden="true">
+        <circle cx="98" cy="150" r="62"/><circle cx="302" cy="150" r="62"/>
+        <path d="M98 150 L186 154 L270 72 L158 78 Z M158 78 L186 154 M150 54 L158 78"/>
+        <path d="M264 54 L270 72 Q276 122 302 150"/>
+        <path d="M132 52 Q150 46 172 53 M264 54 L292 50 Q312 54 306 70 Q300 82 286 78"/>
+        <circle cx="186" cy="154" r="13"/><path d="M186 154 L198 184 M190 185 L208 183 M186 154 L175 126"/>
+      </svg>
+      <img id="foto" alt="Mein Rennrad" hidden>
       <!-- Ein label um ein verstecktes Dateifeld: So sieht die Auswahl wie ein Knopf aus. -->
-      <label class="knopf klein"><span id="fotoText">Foto wählen</span><input id="fotoWahl" type="file" accept="image/*"></label>
-    </div>
-  </header>
+      <label class="pille"><span id="fotoText">Foto wählen</span><input id="fotoWahl" type="file" accept="image/*"></label>
+    </section>
 
-  <main>
-    <!-- Die Kilometer dieser Woche. Die Zahlen setzt js/anzeige.js ein. -->
-    <section aria-label="Diese Woche">
+    <section class="box">
+      <h2>Diese Woche</h2>
       <p class="gross"><span id="wocheKm">0</span> <small>km</small></p>
-      <p id="wocheText" class="leise"></p>
+    </section>
+
+    <!-- Drei kleine Boxen nebeneinander -->
+    <div class="drei">
+      <section class="box"><h2>Fahrten</h2><p id="wocheFahrten">0</p></section>
+      <section class="box"><h2>Stunden</h2><p id="wocheZeit">0:00</p></section>
+      <section class="box"><h2>Höhenmeter</h2><p id="wocheHoehe">0</p></section>
+    </div>
+
+    <section class="box">
+      <h2>Letzte 8 Wochen</h2>
+      <p id="ohneFahrten" class="hinweis">Hier wachsen Ihre Säulen, sobald Sie die erste Fahrt eintragen.</p>
       <div id="balken"></div>
-    </section>
-
-    <!-- Das Formular -->
-    <section>
-      <h2 id="formTitel">Neue Fahrt</h2>
-      <form id="formular">
-        <label class="breit">Datum <input id="datum" type="date" required></label>
-        <label class="breit">Kilometer <input id="km" inputmode="decimal" autocomplete="off" placeholder="z. B. 42,5" required></label>
-        <label>Stunden <input id="stunden" inputmode="numeric" autocomplete="off" placeholder="1"></label>
-        <label>Minuten <input id="minuten" inputmode="numeric" autocomplete="off" placeholder="30"></label>
-        <label>Höhenmeter <input id="hoehe" inputmode="numeric" autocomplete="off" placeholder="freiwillig"></label>
-        <label>Ø Herzfrequenz <input id="puls" inputmode="numeric" autocomplete="off" placeholder="freiwillig"></label>
-        <p id="tempo" class="breit leise" aria-live="polite"></p>
-        <p id="fehler" class="breit" role="alert" hidden></p>
-        <button class="breit" id="speichern">Fahrt speichern</button>
-        <button class="breit zweit" id="abbrechen" type="button" hidden>Abbrechen</button>
-      </form>
-    </section>
-
-    <!-- Die Liste. Jede Fahrt baut js/anzeige.js als eigenen Eintrag. -->
-    <section>
-      <h2>Meine Fahrten</h2>
-      <p id="leer" class="leise">Noch keine Fahrten eingetragen.</p>
-      <ul id="liste"></ul>
-    </section>
-
-    <!-- Sichern, weil die Fahrten nur auf diesem Gerät liegen -->
-    <section>
-      <h2>Daten sichern</h2>
-      <p class="leise">Fahrten und Foto liegen nur in diesem Browser. Sichern Sie sie ab und zu als Datei.</p>
-      <div class="reihe">
-        <button id="sichern" class="zweit" type="button">Sichern</button>
-        <label class="knopf zweit">Wiederherstellen<input id="laden" type="file" accept=".json,application/json"></label>
-      </div>
     </section>
   </main>
 
-  <!-- Kurze Meldung am unteren Rand, zum Beispiel nach dem Löschen -->
+  <!-- SEITE 2: alle Fahrten, nach Monaten in Boxen. Antippen öffnet die Fahrt. -->
+  <main id="fahrtenSeite" hidden>
+    <h1>Fahrten</h1>
+    <section class="box" id="leer"><p>Noch keine Fahrten. Tippen Sie unten auf das Plus.</p></section>
+    <div id="liste"></div>
+  </main>
+
+  <!-- SEITE 3: Daten sichern -->
+  <main id="mehr" hidden>
+    <h1>Daten</h1>
+    <section class="gruppe">
+      <button id="sichern" class="zeile" type="button">Sicherung erstellen</button>
+      <label class="zeile">Sicherung einspielen<input id="laden" type="file" accept=".json,application/json"></label>
+    </section>
+    <p class="fussnote">Fahrten und Foto liegen nur auf diesem Gerät. Erstellen Sie ab und zu eine Sicherung als Datei.</p>
+  </main>
+
+  <!-- Leiste unten: drei Seiten und das Plus -->
+  <nav>
+    <div class="leiste">
+      <button type="button" data-seite="uebersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20V9"/></svg>Übersicht</button>
+      <button type="button" data-seite="fahrtenSeite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Fahrten</button>
+      <button type="button" data-seite="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></svg>Daten</button>
+    </div>
+    <button type="button" id="plus" aria-label="Neue Fahrt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </nav>
+
+  <!-- Das Blatt, das von unten hereinfährt. Die Drehräder baut js/drehrad.js. -->
+  <dialog id="blatt" aria-labelledby="blattTitel">
+    <header>
+      <button type="button" id="abbrechen">Abbrechen</button>
+      <h2 id="blattTitel">Neue Fahrt</h2>
+      <button type="button" id="speichern">Sichern</button>
+    </header>
+    <!-- Jede Zeile klappt beim Antippen ihr Drehrad auf. Die Zeilen setzt js/formular.js ein. -->
+    <section class="gruppe" id="pflicht"></section>
+    <section class="gruppe" id="freiwillig"></section>
+    <p class="fussnote">Höhenmeter und Puls sind freiwillig.</p>
+    <p id="fehler" role="alert" hidden></p>
+    <section class="gruppe"><button type="button" class="zeile mitte" id="loeschen">Fahrt löschen</button></section>
+  </dialog>
+
+  <!-- Kurze Meldung, zum Beispiel nach dem Löschen -->
   <div id="meldung" role="status" hidden><span></span> <button type="button">Rückgängig</button></div>
 
   <!-- Lädt das Verhalten. Die Reihenfolge zählt: erst die Werkzeuge, zuletzt der Start. -->
@@ -85,6 +104,7 @@
   <script src="js/speicher.js"></script>
   <script src="js/rechnen.js"></script>
   <script src="js/anzeige.js"></script>
+  <script src="js/drehrad.js"></script>
   <script src="js/formular.js"></script>
   <script src="js/foto.js"></script>
   <script src="js/sicherung.js"></script>

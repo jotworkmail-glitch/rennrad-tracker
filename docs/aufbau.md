@@ -6,7 +6,7 @@ Die Seite trennt drei Dinge: **Inhalt** (`index.html`), **Aussehen** (`css/`) un
 
 ```mermaid
 flowchart LR
-  A[Eingabe im Formular] --> B{Angaben richtig?}
+  A[Eingabe am Drehrad] --> B{Angaben richtig?}
   B -- nein --> C[Hinweis anzeigen]
   C --> A
   B -- ja --> D[(Speicher im Browser)]
@@ -16,7 +16,7 @@ flowchart LR
 
 | Schritt | Datei |
 | --- | --- |
-| Eingabe | `js/formular.js` |
+| Eingabe | `js/formular.js` und `js/drehrad.js` |
 | Prüfen und Rechnen | `js/rechnen.js` |
 | Speichern | `js/speicher.js` |
 | Anzeigen | `js/anzeige.js` |

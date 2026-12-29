@@ -9,7 +9,8 @@
 ## Was er kann
 
 - **Die Woche auf einen Blick:** Kilometer groß, dazu Säulen für die letzten acht Wochen
-- **Wenig tippen:** Datum ist ausgefüllt, das Durchschnittstempo wird ausgerechnet
+- **Drehen statt tippen:** Tag, Strecke und Dauer stellt man am Drehrad ein, wie beim Wecker
+- **Rechnet mit:** Das Durchschnittstempo steht sofort da
 - **Freiwillig mehr:** Höhenmeter und durchschnittliche Herzfrequenz
 - **Das eigene Rad ganz oben:** Foto wählen, fertig
 - **Sichern und wiederherstellen:** alle Daten als eine Datei
@@ -22,7 +23,7 @@
 
 ## Wo die Daten bleiben
 
-Fahrten und Foto liegen nur im Browser auf dem eigenen Gerät, nicht auf GitHub und nicht auf einem Server. Wer die Browserdaten löscht, löscht auch seine Fahrten. Deshalb gibt es „Sichern“.
+Fahrten und Foto liegen nur im Browser auf dem eigenen Gerät, nicht auf GitHub und nicht auf einem Server. Wer die Browserdaten löscht, löscht auch seine Fahrten. Deshalb kann man unter „Daten“ eine Sicherung erstellen.
 
 ## Was wo liegt
 

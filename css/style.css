@@ -4,73 +4,111 @@
 :root {
   color-scheme: dark;
   --schwarz: #000000;   /* Hintergrund, sattes Schwarz */
-  --weiss: #ffffff;     /* Schrift und Knöpfe */
-  --grau: #a8a8a8;      /* weniger wichtiger Text */
-  --linie: #333333;     /* Trennlinien und Ränder */
-  --balken: #5e5e5e;    /* Säulen der vergangenen Wochen */
+  --box: linear-gradient(180deg, #211d1a, #161412); /* Boxen, oben etwas heller */
+  --rand: #6a5140;      /* dunkelbrauner Rand um die Boxen */
+  --kante: rgb(255 240 225 / 0.14); /* helle Lichtkante oben an der Box */
+  --hell: #43372e;      /* Auswahl im Drehrad, kleine Knöpfe */
+  --linie: #3a302a;     /* feine Trennlinien in den Boxen */
+  --weiss: #ffffff;     /* Schrift und wichtige Knöpfe */
+  --grau: #b0a69e;      /* weniger wichtiger Text */
+  --saeule: #6a5140;    /* Säulen der vergangenen Wochen */
 }
 
 /* Das Foto vom Rad: grayscale(1) ist schwarz-weiß, grayscale(0) ist farbig. */
 #foto { filter: grayscale(0); }
 
 /* Grundlagen */
-* { box-sizing: border-box; min-width: 0; }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--schwarz); color: var(--weiss); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-h1, h2, p, ul { margin: 0; padding: 0; }
-h1 { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
-h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
-.leise { color: var(--grau); font-size: 16px; }
+body { margin: 0; background: var(--schwarz); color: var(--weiss); font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; padding: 0 4px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+:focus-visible, label:focus-within { outline: 3px solid var(--weiss); outline-offset: 2px; }
 
-/* Kopf mit Foto oder Zeichnung */
-header { position: relative; max-width: 720px; margin: 0 auto; padding-top: env(safe-area-inset-top, 0px); }
-#zeichnung { display: block; width: 100%; max-height: 300px; padding: 16px 40px 0; fill: none; stroke: var(--weiss); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-#foto { display: block; width: 100%; height: min(62vw, 400px); object-fit: cover; }
-.kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 0; }
+/* Eine Seite: Boxen untereinander, unten Platz für die Leiste */
+main { display: grid; gap: 12px; max-width: 620px; margin: 0 auto; padding: calc(22px + env(safe-area-inset-top, 0px)) 16px calc(116px + env(safe-area-inset-bottom, 0px)); }
+.box, .gruppe { background: var(--box); border: 1px solid var(--rand); border-radius: 24px; box-shadow: inset 0 1px 0 var(--kante); overflow: hidden; }
+.box { padding: 18px 20px 20px; }
+.box h2 { font-size: 15px; font-weight: 600; color: var(--grau); }
 
-/* Hauptteil: eine Spalte, nie breiter als 720 Pixel */
-main { max-width: 720px; margin: 0 auto; padding: 0 20px 110px; }
-section { padding: 26px 0; border-bottom: 1px solid var(--linie); }
-section:last-child { border: 0; }
+/* Box mit dem Rad */
+.rad { position: relative; padding: 0; aspect-ratio: 16 / 10; }
+#foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+#zeichnung { display: block; width: 100%; height: 100%; padding: 20px 60px 58px; stroke-width: 5; }
+.pille { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; min-height: 44px; padding: 0 18px; font-size: 15px; font-weight: 600; background: rgb(48 39 33 / 0.9); border: 1px solid var(--rand); border-radius: 22px; cursor: pointer; }
 
-/* Die große Zahl */
-.gross { font-size: clamp(84px, 27vw, 150px); font-weight: 800; line-height: 0.95; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
-.gross small { font-size: 0.26em; letter-spacing: -0.02em; margin-left: -0.1em; }
+/* Zahlen */
+.gross { font-size: clamp(76px, 23vw, 120px); font-weight: 700; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; margin-left: -3px; }
+.gross small { font-size: 0.28em; font-weight: 600; letter-spacing: 0; color: var(--grau); margin-left: -0.1em; }
+.drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.drei .box { padding: 14px 14px 16px; }
+.drei h2 { font-size: 13px; }
+.drei p { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+.hinweis { margin-top: 6px; }
 
 /* Säulen: eine je Woche */
-#balken { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; height: 190px; margin-top: 22px; }
-.woche { display: grid; grid-template-rows: 22px 1fr 24px; text-align: center; font-size: 13px; color: var(--grau); font-variant-numeric: tabular-nums; }
-.saeule { align-self: end; background: var(--balken); border-radius: 4px 4px 0 0; min-height: 2px; }
+#balken { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; height: 180px; margin-top: 12px; }
+.woche { display: grid; grid-template-rows: 22px 1fr 22px; text-align: center; font-size: 13px; color: var(--grau); font-variant-numeric: tabular-nums; }
+.saeule { align-self: end; background: var(--saeule); border-radius: 7px; min-height: 5px; }
 .woche.jetzt { color: var(--weiss); font-weight: 700; }
 .woche.jetzt .saeule { background: var(--weiss); }
-.woche span:last-child { padding-top: 4px; font-size: 12px; letter-spacing: -0.03em; white-space: nowrap; }
+.woche span:last-child { padding-top: 4px; font-size: 11px; letter-spacing: -0.03em; white-space: nowrap; }
 
-/* Formular: zwei Spalten, .breit geht über beide */
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-.breit { grid-column: 1 / -1; }
-form label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
-form input { width: 100%; min-height: 50px; padding: 10px 14px; font: inherit; font-size: 18px; font-weight: 400; color: var(--weiss); background: var(--schwarz); border: 1px solid #6b6b6b; border-radius: 10px; -webkit-appearance: none; appearance: none; }
-input::placeholder { color: #8a8a8a; }
-#fehler { font-weight: 700; border-left: 4px solid var(--weiss); padding-left: 12px; }
+/* Zeilen in einer Gruppe, wie in den Einstellungen am iPhone */
+.zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 54px; padding: 8px 18px; text-align: left; cursor: pointer; position: relative; }
+.gruppe > * + *::before, .gruppe > .rolle + .zeile::before { content: ""; position: absolute; left: 18px; right: 0; top: 0; border-top: 1px solid var(--linie); }
+.zeile .wert { color: var(--grau); font-variant-numeric: tabular-nums; }
+.zeile[aria-expanded=true] .wert { color: var(--weiss); font-weight: 600; }
+.mitte { justify-content: center; font-weight: 600; }
+.fussnote { font-size: 14px; color: var(--grau); padding: 0 18px; }
 
-/* Knöpfe: weiß gefüllt ist wichtig, nur umrandet ist zweitrangig */
-button, .knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; font: inherit; font-weight: 700; color: var(--schwarz); background: var(--weiss); border: 1px solid var(--weiss); border-radius: 25px; cursor: pointer; }
-.zweit, .klein { color: var(--weiss); background: var(--schwarz); border-color: #6b6b6b; }
-.klein { min-height: 44px; padding: 6px 16px; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.knopf input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-:focus-visible, .knopf:focus-within { outline: 3px solid var(--weiss); outline-offset: 3px; }
-.reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-.reihe > * { padding-inline: 8px; }
+/* Fahrten, nach Monaten */
+#liste { display: grid; gap: 22px; }
+.monat { display: flex; justify-content: space-between; padding: 0 18px 8px; font-size: 15px; color: var(--grau); }
+.monat b { color: var(--weiss); font-weight: 600; }
+.fahrt { padding-block: 13px; }
+.fahrt b { display: block; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fahrt span { font-size: 15px; color: var(--grau); }
+.fahrt > span { text-align: right; flex: none; }
 
-/* Liste der Fahrten */
-ul { list-style: none; }
-li { padding: 16px 0; border-top: 1px solid var(--linie); }
-li:first-child { border: 0; padding-top: 0; }
-.fahrt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.fahrt b { font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.aktionen { display: flex; gap: 20px; }
-.aktionen button { min-height: 44px; padding: 0; font-size: 15px; font-weight: 600; color: var(--weiss); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+/* Leiste unten */
+nav { position: fixed; z-index: 2; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; gap: 10px; padding: 0 16px; }
+.leiste, #plus { background: rgb(34 29 26 / 0.86); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); box-shadow: 0 0 0 1px var(--rand), 0 10px 30px rgb(0 0 0 / 0.5); }
+.leiste { display: grid; grid-template-columns: repeat(3, 1fr); flex: 0 1 330px; padding: 5px; border-radius: 34px; }
+.leiste button { display: grid; justify-items: center; gap: 1px; padding: 7px 4px 6px; border-radius: 29px; font-size: 12px; font-weight: 600; color: #ddd4cc; }
+.leiste button[aria-current=page] { background: rgb(255 255 255 / 0.16); color: var(--weiss); }
+nav svg { width: 24px; height: 24px; }
+#plus { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; color: var(--schwarz); background: var(--weiss); }
+#plus svg { width: 28px; height: 28px; stroke-width: 2.6; }
 
-/* Meldung unten */
-#meldung { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 20px; color: var(--schwarz); background: var(--weiss); border-radius: 26px; }
-#meldung button { min-height: 40px; padding: 0; background: none; border: 0; text-decoration: underline; }
+/* Das Blatt von unten */
+dialog { width: 100%; max-width: 620px; max-height: calc(100dvh - 40px); margin: auto auto 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px)); color: inherit; background: #0d0b0a; border: 1px solid var(--rand); border-bottom: 0; border-radius: 32px 32px 0 0; overflow-y: auto; overscroll-behavior: contain; }
+dialog[open] { display: grid; gap: 14px; align-content: start; animation: hoch 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+@keyframes hoch { from { transform: translateY(100%); } }
+dialog header { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 70px; margin: 0 -16px; padding: 0 16px; background: #0d0b0a; }
+dialog h2 { font-size: 17px; font-weight: 600; }
+dialog header button { justify-self: start; min-height: 44px; padding: 0 16px; font-size: 16px; border-radius: 22px; background: var(--hell); }
+#speichern { justify-self: end; font-weight: 700; color: var(--schwarz); background: var(--weiss); }
+#speichern:disabled { color: #9a8f86; background: #241f1b; cursor: default; }
+@media (max-width: 360px) { dialog header button { padding: 0 12px; font-size: 15px; } dialog h2 { font-size: 15px; } }
+#fehler { padding: 12px 18px; font-weight: 600; background: var(--weiss); color: var(--schwarz); border-radius: 18px; }
+
+/* Das Drehrad. Höhe einer Zeile: 38 Pixel, sichtbar sind fünf. */
+.rolle { position: relative; display: flex; justify-content: center; gap: 2px; height: 204px; padding: 7px 14px; }
+.rolle::after { content: ""; position: absolute; z-index: 0; left: 12px; right: 12px; top: 83px; height: 38px; background: var(--hell); border-radius: 12px; }
+.spalte { position: relative; z-index: 1; flex: 0 1 auto; min-width: 64px; height: 190px; padding: 76px 6px; overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; outline-offset: -4px; border-radius: 12px; }
+.spalte::-webkit-scrollbar { display: none; }
+.spalte div { height: 38px; font-size: 23px; line-height: 38px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; scroll-snap-align: center; opacity: 0.12; cursor: pointer; }
+.einheit { position: relative; z-index: 1; align-self: center; font-size: 17px; font-weight: 600; padding-right: 12px; }
+
+/* Meldung über der Leiste */
+#meldung { position: fixed; z-index: 3; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 32px); padding: 9px 20px; color: var(--schwarz); background: var(--weiss); border-radius: 26px; font-weight: 500; }
+#meldung button { min-height: 36px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Wer am Gerät "Bewegung reduzieren" eingestellt hat, bekommt keine Bewegung */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
