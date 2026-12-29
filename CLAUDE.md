@@ -21,7 +21,7 @@ Kleine Webseite zum Eintragen von Rennradfahrten. Was sie können soll und was i
 - Nur bauen, was in der `README.md` steht. Neue Ideen erst vorschlagen.
 - Texte auf der Seite auf Deutsch.
 - Wir programmieren nicht selbst: jede Änderung in einfachen Worten erklären, im Code kurz kommentieren.
-- Schwarz-weiß bleiben. Farben nur über die Variablen oben in `css/style.css` ändern.
+- Schwarz-weiß bleiben, nur das Foto vom Rad ist farbig. Farben nur über die Variablen oben in `css/style.css` ändern.
 - Keine Schriften oder Skripte von fremden Servern laden.
 - Ändert sich, was die Seite kann, auch die `README.md` anpassen.
 
