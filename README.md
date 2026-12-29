@@ -1,41 +1,47 @@
+![Der Rennrad-Tracker auf dem Handy, mit erfundenen Beispielfahrten](bilder/titelbild.png)
+
+[![Prüfung](https://github.com/jotworkmail-glitch/rennrad-tracker/actions/workflows/pruefen.yml/badge.svg)](https://github.com/jotworkmail-glitch/rennrad-tracker/actions/workflows/pruefen.yml)
+
 # Rennrad-Tracker
 
-Eine kleine Webseite, auf der man Rennradfahrten einträgt und sieht, wie viel man pro Woche gefahren ist.
+**[Seite öffnen](https://jotworkmail-glitch.github.io/rennrad-tracker/)** und losfahren. Ohne Konto, ohne Installation, ohne Werbung.
 
-**Stand:** Die App ist fertig zum Ausprobieren. Als Nächstes kommt sie auf GitHub.
+## Was er kann
 
-## Was die Seite kann
+- **Die Woche auf einen Blick:** Kilometer groß, dazu Säulen für die letzten acht Wochen
+- **Wenig tippen:** Datum ist ausgefüllt, das Durchschnittstempo wird ausgerechnet
+- **Freiwillig mehr:** Höhenmeter und durchschnittliche Herzfrequenz
+- **Das eigene Rad ganz oben:** Foto wählen, fertig
+- **Sichern und wiederherstellen:** alle Daten als eine Datei
 
-- [x] Fahrt eintragen: Datum, Kilometer, Dauer, freiwillig Höhenmeter und durchschnittliche Herzfrequenz
-- [x] Durchschnittstempo automatisch ausrechnen
-- [x] Kilometer dieser Woche und der letzten acht Wochen zeigen
-- [x] Fahrten als Liste zeigen, ändern und löschen
-- [x] Foto vom eigenen Rad ganz oben
-- [x] Daten sichern und wiederherstellen
-
-## Was in welcher Datei steht
-
-| Datei | Wofür sie da ist |
-| --- | --- |
-| `index.html` | **Inhalt:** Überschriften, Texte, Formular |
-| `style.css` | **Aussehen:** Farben, Schrift, Abstände |
-| `app.js` | **Verhalten:** speichern, rechnen, anzeigen |
-| `icon.png` | Symbol auf dem Home-Bildschirm |
-| `manifest.json` | Name und Farben für den Home-Bildschirm |
-| `README.md` | Gebrauchsanweisung für Menschen, also diese Seite |
-| `CLAUDE.md` | Regeln für Claude Code |
-| `.gitignore` | Dateien, die nie auf GitHub landen |
-
-## Auf dem iPhone benutzen
+## Auf das iPhone holen
 
 1. Die Seite in Safari öffnen.
 2. Teilen, dann „Zum Home-Bildschirm“.
-3. Ab jetzt immer über das Symbol öffnen und dort eintragen. Safari und das Symbol führen getrennte Listen.
+3. Ab jetzt immer über das Symbol öffnen. Safari und das Symbol führen getrennte Listen.
 
-## Wo die Daten liegen
+## Wo die Daten bleiben
 
 Fahrten und Foto liegen nur im Browser auf dem eigenen Gerät, nicht auf GitHub und nicht auf einem Server. Wer die Browserdaten löscht, löscht auch seine Fahrten. Deshalb gibt es „Sichern“.
 
-## Starten
+## Was wo liegt
 
-Die Datei `index.html` doppelklicken. Installiert werden muss nichts.
+```text
+rennrad-tracker/
+├── index.html       Inhalt: Texte und Formular
+├── css/             Aussehen: Farben, Schrift, Abstände
+├── js/              Verhalten: speichern, rechnen, anzeigen
+├── bilder/          Symbol und Titelbild
+├── tests/           prüft, ob richtig gerechnet wird
+├── docs/            Erklärungen zum Projekt
+├── .github/         Vorlagen und automatische Prüfung
+├── CLAUDE.md        Regeln für Claude Code
+├── manifest.json    Name und Farben für den Home-Bildschirm
+└── README.md        diese Seite
+```
+
+Mehr dazu: [So ist der Tracker aufgebaut](docs/aufbau.md) · [Etwas ändern, Schritt für Schritt](docs/mitmachen.md)
+
+## Auf dem eigenen Rechner
+
+`index.html` doppelklicken. Installiert werden muss nichts.

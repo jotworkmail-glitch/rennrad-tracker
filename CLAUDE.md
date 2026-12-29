@@ -14,11 +14,14 @@ Kleine Webseite zum Eintragen von Rennradfahrten. Was sie können soll und was i
 
 ## Regeln
 
-- Inhalt nach `index.html`, Aussehen nach `style.css`, Verhalten nach `app.js`. Nicht mischen.
+- Inhalt nach `index.html`, Aussehen nach `css/`, Verhalten nach `js/`. Nicht mischen.
+- `js/rechnen.js` rechnet nur und fasst die Seite nicht an. Jede neue Rechenregel bekommt einen Test in `tests/`.
+- Vor jedem Commit `node --test` ausführen.
+- Pro Änderung ein Branch und ein Pull Request, nie direkt auf `main`.
 - Nur bauen, was in der `README.md` steht. Neue Ideen erst vorschlagen.
 - Texte auf der Seite auf Deutsch.
 - Wir programmieren nicht selbst: jede Änderung in einfachen Worten erklären, im Code kurz kommentieren.
-- Schwarz-weiß bleiben. Farben nur über die Variablen oben in `style.css` ändern.
+- Schwarz-weiß bleiben. Farben nur über die Variablen oben in `css/style.css` ändern.
 - Keine Schriften oder Skripte von fremden Servern laden.
 - Ändert sich, was die Seite kann, auch die `README.md` anpassen.
 

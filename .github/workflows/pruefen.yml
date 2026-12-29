@@ -1,0 +1,14 @@
+# Läuft bei jeder Änderung von selbst auf GitHub.
+name: Prüfung
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5 # holt den Code
+      - run: node --test # führt die Tests aus

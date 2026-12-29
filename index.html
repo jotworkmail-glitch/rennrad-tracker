@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Text zwischen diesen Zeichen ist ein Kommentar: Der Browser zeigt ihn nicht an. -->
-<!-- index.html ist der INHALT der Seite. Aussehen: style.css, Verhalten: app.js. -->
+<!-- index.html ist der INHALT der Seite. Aussehen: Ordner css, Verhalten: Ordner js. -->
 <html lang="de">
 
 <!-- head: Angaben über die Seite, die man auf der Seite selbst nicht sieht -->
@@ -10,8 +10,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> <!-- passende Größe auf dem Handy -->
   <meta name="theme-color" content="#000000"> <!-- Leiste des Handys ebenfalls schwarz -->
   <link rel="manifest" href="manifest.json"> <!-- Angaben für das Symbol auf dem Home-Bildschirm -->
-  <link rel="apple-touch-icon" href="icon.png"> <!-- das Symbol selbst -->
-  <link rel="stylesheet" href="style.css"> <!-- lädt das Aussehen -->
+  <link rel="apple-touch-icon" href="bilder/icon.png"> <!-- das Symbol selbst -->
+  <link rel="stylesheet" href="css/style.css"> <!-- lädt das Aussehen -->
 </head>
 
 <!-- body: alles, was man sieht -->
@@ -35,7 +35,7 @@
   </header>
 
   <main>
-    <!-- Die Kilometer dieser Woche. Die Zahlen setzt app.js ein. -->
+    <!-- Die Kilometer dieser Woche. Die Zahlen setzt js/anzeige.js ein. -->
     <section aria-label="Diese Woche">
       <p class="gross"><span id="wocheKm">0</span> <small>km</small></p>
       <p id="wocheText" class="leise"></p>
@@ -59,7 +59,7 @@
       </form>
     </section>
 
-    <!-- Die Liste. Jede Fahrt baut app.js als eigenen Eintrag. -->
+    <!-- Die Liste. Jede Fahrt baut js/anzeige.js als eigenen Eintrag. -->
     <section>
       <h2>Meine Fahrten</h2>
       <p id="leer" class="leise">Noch keine Fahrten eingetragen.</p>
@@ -80,6 +80,14 @@
   <!-- Kurze Meldung am unteren Rand, zum Beispiel nach dem Löschen -->
   <div id="meldung" role="status" hidden><span></span> <button type="button">Rückgängig</button></div>
 
-  <script src="app.js"></script> <!-- lädt das Verhalten -->
+  <!-- Lädt das Verhalten. Die Reihenfolge zählt: erst die Werkzeuge, zuletzt der Start. -->
+  <script src="js/helfer.js"></script>
+  <script src="js/speicher.js"></script>
+  <script src="js/rechnen.js"></script>
+  <script src="js/anzeige.js"></script>
+  <script src="js/formular.js"></script>
+  <script src="js/foto.js"></script>
+  <script src="js/sicherung.js"></script>
+  <script src="js/start.js"></script>
 </body>
 </html>
