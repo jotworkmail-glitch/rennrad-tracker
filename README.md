@@ -41,7 +41,7 @@ rennrad-tracker/
 └── README.md        diese Seite
 ```
 
-Mehr dazu: [So ist der Tracker aufgebaut](docs/aufbau.md) · [Etwas ändern, Schritt für Schritt](docs/mitmachen.md)
+Mehr dazu: [Jede Datei erklärt](docs/ordnerstruktur.md) · [So ist der Tracker aufgebaut](docs/aufbau.md) · [Etwas ändern, Schritt für Schritt](docs/mitmachen.md)
 
 ## Auf dem eigenen Rechner
 
