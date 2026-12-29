@@ -1,0 +1,76 @@
+/* style.css ist das AUSSEHEN der Seite. */
+
+/* Die Farben stehen einmal hier oben. Wer sie ändert, ändert die ganze Seite. */
+:root {
+  color-scheme: dark;
+  --schwarz: #000000;   /* Hintergrund, sattes Schwarz */
+  --weiss: #ffffff;     /* Schrift und Knöpfe */
+  --grau: #a8a8a8;      /* weniger wichtiger Text */
+  --linie: #333333;     /* Trennlinien und Ränder */
+  --balken: #5e5e5e;    /* Säulen der vergangenen Wochen */
+}
+
+/* Das Foto vom Rad: grayscale(1) ist schwarz-weiß, grayscale(0) ist farbig. */
+#foto { filter: grayscale(1); }
+
+/* Grundlagen */
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--schwarz); color: var(--weiss); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+.leise { color: var(--grau); font-size: 16px; }
+
+/* Kopf mit Foto oder Zeichnung */
+header { position: relative; max-width: 720px; margin: 0 auto; padding-top: env(safe-area-inset-top, 0px); }
+#zeichnung { display: block; width: 100%; max-height: 300px; padding: 16px 40px 0; fill: none; stroke: var(--weiss); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#foto { display: block; width: 100%; height: min(62vw, 400px); object-fit: cover; }
+.kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 0; }
+
+/* Hauptteil: eine Spalte, nie breiter als 720 Pixel */
+main { max-width: 720px; margin: 0 auto; padding: 0 20px 110px; }
+section { padding: 26px 0; border-bottom: 1px solid var(--linie); }
+section:last-child { border: 0; }
+
+/* Die große Zahl */
+.gross { font-size: clamp(84px, 27vw, 150px); font-weight: 800; line-height: 0.95; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.gross small { font-size: 0.26em; letter-spacing: -0.02em; margin-left: -0.1em; }
+
+/* Säulen: eine je Woche */
+#balken { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; height: 190px; margin-top: 22px; }
+.woche { display: grid; grid-template-rows: 22px 1fr 24px; text-align: center; font-size: 13px; color: var(--grau); font-variant-numeric: tabular-nums; }
+.saeule { align-self: end; background: var(--balken); border-radius: 4px 4px 0 0; min-height: 2px; }
+.woche.jetzt { color: var(--weiss); font-weight: 700; }
+.woche.jetzt .saeule { background: var(--weiss); }
+.woche span:last-child { padding-top: 4px; font-size: 12px; letter-spacing: -0.03em; white-space: nowrap; }
+
+/* Formular: zwei Spalten, .breit geht über beide */
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+.breit { grid-column: 1 / -1; }
+form label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+form input { width: 100%; min-height: 50px; padding: 10px 14px; font: inherit; font-size: 18px; font-weight: 400; color: var(--weiss); background: var(--schwarz); border: 1px solid #6b6b6b; border-radius: 10px; -webkit-appearance: none; appearance: none; }
+input::placeholder { color: #8a8a8a; }
+#fehler { font-weight: 700; border-left: 4px solid var(--weiss); padding-left: 12px; }
+
+/* Knöpfe: weiß gefüllt ist wichtig, nur umrandet ist zweitrangig */
+button, .knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; font: inherit; font-weight: 700; color: var(--schwarz); background: var(--weiss); border: 1px solid var(--weiss); border-radius: 25px; cursor: pointer; }
+.zweit, .klein { color: var(--weiss); background: var(--schwarz); border-color: #6b6b6b; }
+.klein { min-height: 44px; padding: 6px 16px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.knopf input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+:focus-visible, .knopf:focus-within { outline: 3px solid var(--weiss); outline-offset: 3px; }
+.reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.reihe > * { padding-inline: 8px; }
+
+/* Liste der Fahrten */
+ul { list-style: none; }
+li { padding: 16px 0; border-top: 1px solid var(--linie); }
+li:first-child { border: 0; padding-top: 0; }
+.fahrt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.fahrt b { font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.aktionen { display: flex; gap: 20px; }
+.aktionen button { min-height: 44px; padding: 0; font-size: 15px; font-weight: 600; color: var(--weiss); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Meldung unten */
+#meldung { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 20px; color: var(--schwarz); background: var(--weiss); border-radius: 26px; }
+#meldung button { min-height: 40px; padding: 0; background: none; border: 0; text-decoration: underline; }

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Text zwischen diesen Zeichen ist ein Kommentar: Der Browser zeigt ihn nicht an. -->
+<!-- index.html ist der INHALT der Seite. Aussehen: style.css, Verhalten: app.js. -->
+<html lang="de">
+
+<!-- head: Angaben über die Seite, die man auf der Seite selbst nicht sieht -->
+<head>
+  <meta charset="utf-8"> <!-- damit ä, ö und ü richtig erscheinen -->
+  <title>Rennrad-Tracker</title> <!-- Name im Browser-Tab -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> <!-- passende Größe auf dem Handy -->
+  <meta name="theme-color" content="#000000"> <!-- Leiste des Handys ebenfalls schwarz -->
+  <link rel="manifest" href="manifest.json"> <!-- Angaben für das Symbol auf dem Home-Bildschirm -->
+  <link rel="apple-touch-icon" href="icon.png"> <!-- das Symbol selbst -->
+  <link rel="stylesheet" href="style.css"> <!-- lädt das Aussehen -->
+</head>
+
+<!-- body: alles, was man sieht -->
+<body>
+
+  <!-- Ganz oben: das Foto vom eigenen Rad. Ohne Foto sieht man die Zeichnung. -->
+  <header>
+    <svg id="zeichnung" viewBox="0 0 400 230" aria-hidden="true">
+      <circle cx="98" cy="150" r="62"/><circle cx="302" cy="150" r="62"/>
+      <path d="M98 150 L186 154 L270 72 L158 78 Z M158 78 L186 154 M150 54 L158 78"/>
+      <path d="M264 54 L270 72 Q276 122 302 150"/>
+      <path d="M132 52 Q150 46 172 53 M264 54 L292 50 Q312 54 306 70 Q300 82 286 78"/>
+      <circle cx="186" cy="154" r="13"/><path d="M186 154 L198 184 M190 185 L208 183 M186 154 L175 126"/>
+    </svg>
+    <img id="foto" alt="Mein Rennrad" hidden>
+    <div class="kopfzeile">
+      <h1>Rennrad-Tracker</h1>
+      <!-- Ein label um ein verstecktes Dateifeld: So sieht die Auswahl wie ein Knopf aus. -->
+      <label class="knopf klein"><span id="fotoText">Foto wählen</span><input id="fotoWahl" type="file" accept="image/*"></label>
+    </div>
+  </header>
+
+  <main>
+    <!-- Die Kilometer dieser Woche. Die Zahlen setzt app.js ein. -->
+    <section aria-label="Diese Woche">
+      <p class="gross"><span id="wocheKm">0</span> <small>km</small></p>
+      <p id="wocheText" class="leise"></p>
+      <div id="balken"></div>
+    </section>
+
+    <!-- Das Formular -->
+    <section>
+      <h2 id="formTitel">Neue Fahrt</h2>
+      <form id="formular">
+        <label class="breit">Datum <input id="datum" type="date" required></label>
+        <label class="breit">Kilometer <input id="km" inputmode="decimal" autocomplete="off" placeholder="z. B. 42,5" required></label>
+        <label>Stunden <input id="stunden" inputmode="numeric" autocomplete="off" placeholder="1"></label>
+        <label>Minuten <input id="minuten" inputmode="numeric" autocomplete="off" placeholder="30"></label>
+        <label>Höhenmeter <input id="hoehe" inputmode="numeric" autocomplete="off" placeholder="freiwillig"></label>
+        <label>Ø Herzfrequenz <input id="puls" inputmode="numeric" autocomplete="off" placeholder="freiwillig"></label>
+        <p id="tempo" class="breit leise" aria-live="polite"></p>
+        <p id="fehler" class="breit" role="alert" hidden></p>
+        <button class="breit" id="speichern">Fahrt speichern</button>
+        <button class="breit zweit" id="abbrechen" type="button" hidden>Abbrechen</button>
+      </form>
+    </section>
+
+    <!-- Die Liste. Jede Fahrt baut app.js als eigenen Eintrag. -->
+    <section>
+      <h2>Meine Fahrten</h2>
+      <p id="leer" class="leise">Noch keine Fahrten eingetragen.</p>
+      <ul id="liste"></ul>
+    </section>
+
+    <!-- Sichern, weil die Fahrten nur auf diesem Gerät liegen -->
+    <section>
+      <h2>Daten sichern</h2>
+      <p class="leise">Fahrten und Foto liegen nur in diesem Browser. Sichern Sie sie ab und zu als Datei.</p>
+      <div class="reihe">
+        <button id="sichern" class="zweit" type="button">Sichern</button>
+        <label class="knopf zweit">Wiederherstellen<input id="laden" type="file" accept=".json,application/json"></label>
+      </div>
+    </section>
+  </main>
+
+  <!-- Kurze Meldung am unteren Rand, zum Beispiel nach dem Löschen -->
+  <div id="meldung" role="status" hidden><span></span> <button type="button">Rückgängig</button></div>
+
+  <script src="app.js"></script> <!-- lädt das Verhalten -->
+</body>
+</html>
